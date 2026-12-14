@@ -28,10 +28,11 @@
     state: started
     name: unifi
     hostname: unifi
-    image: jacobalberty/unifi:latest
+    image: kricklen/unifi:latest
     restart_policy: unless-stopped
     #command:
     #  "{{ samba_command_list }}"
+    user: "{{ unifi_user_id }}:{{ unifi_group_id }}"
     env:
       TZ: "Europe/Berlin"
       SYSTEM_IP: "{{ server_ip }}"

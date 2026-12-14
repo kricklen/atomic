@@ -27,6 +27,10 @@ cd ../tor_relay
 ./pull-and-build.sh
 ./push.sh
 
+cd ../unifi
+./pull-and-build.sh
+./push.sh
+
 cd ../web_fpm
 ./pull-and-build.sh
 ./push.sh
