@@ -10,21 +10,21 @@
     uid: "{{ nextcloud_user_id }}"
     group: "{{ nextcloud_group_name }}"
 
-# # Create directories
-# - name: Create Directories - nextcloud
-#   file:
-#     path: "{{ item }}"
-#     state: directory
-#     owner: "{{ nextcloud_user_name }}"
-#     group: "{{ nextcloud_group_name }}"
-#     seuser: "{{ se_file_user }}"
-#     serole: "{{ se_file_role }}"
-#     setype: "{{ se_file_type }}"
-#     recurse: yes
-#   loop:
-#     - "{{ nextcloud_www_dir }}"
-#     - "{{ nextcloud_nginx_dir }}"
-#     - "{{ nextcloud_db_dir }}"
+# Create directories
+- name: Create Directories - nextcloud
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ nextcloud_user_name }}"
+    group: "{{ nextcloud_group_name }}"
+    seuser: "{{ se_file_user }}"
+    serole: "{{ se_file_role }}"
+    setype: "{{ se_file_type }}"
+    recurse: yes
+  loop:
+    - "{{ nextcloud_www_dir }}"
+    - "{{ nextcloud_nginx_dir }}"
+    - "{{ nextcloud_db_dir }}"
 
 # # Copy nginx.conf
 # - name: Copy Template - nginx.conf.template -> nginx.conf
@@ -59,6 +59,7 @@
       "MARIADB_AUTO_UPGRADE": "yes"
     volumes:
       - "{{ nextcloud_db_dir }}:/var/lib/mysql:Z"
+      - "{{ nextcloud_db_conf_dir }}:/etc/mysql/mariadb.conf.d:Z,ro"
     networks:
       - name: nextcloud-private
     comparisons:
