@@ -25,6 +25,7 @@
     - "{{ nextcloud_www_dir }}"
     - "{{ nextcloud_nginx_dir }}"
     - "{{ nextcloud_db_dir }}"
+    - "{{ nextcloud_db_conf_dir }}"
 
 # # Copy nginx.conf
 # - name: Copy Template - nginx.conf.template -> nginx.conf
