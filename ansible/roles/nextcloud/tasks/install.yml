@@ -53,6 +53,7 @@
     pull: true
     state: started
     restart_policy: unless-stopped
+    user: "{{ nextcloud_user_id }}:{{ nextcloud_group_id }}"
     labels:
       wud.watch.digest: "true"
     env:
